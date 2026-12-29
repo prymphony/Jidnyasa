@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jidnyasa - Learn a New Skill</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="welcome" class="screen active panel">
+    <div id="hero" class="float"></div>
+    <h1>Welcome to Jidnyasa</h1>
+    <p>Jidnyasa means curiosity. Learn a new skill in the Enchanted Forest!</p>
+    <button onclick="show('login')">Start my adventure</button>
+  </section>
+
+  <section id="login" class="screen panel">
+    <h2>Explorer login</h2>
+    <label>Your nickname <input id="name" maxlength="15"></label>
+    <label>Your age (6 to 15) <input id="age" type="number" min="6" max="15"></label>
+    <label>Secret 4-digit PIN <input id="pin" type="password" inputmode="numeric" maxlength="4"></label>
+    <button onclick="login()">Enter the forest</button>
+    <p id="loginMsg" role="alert"></p>
+  </section>
+
+  <section id="forest" class="screen">
+    <div class="panel"><h2 id="hello"></h2><p>Tap a cottage to open its door.</p>
+      <button onclick="location.reload()">Log out</button></div>
+    <div id="cottages"></div>
+  </section>
+
+  <section id="room" class="screen panel">
+    <button onclick="leave()">Back to forest</button>
+    <h2 id="title"></h2>
+    <nav>
+      <button onclick="tab('learn')">Learn</button>
+      <button onclick="tab('play')">3D and 2D</button>
+      <button id="simBtn" onclick="tab('sim')">Simulation</button>
+      <button onclick="tab('test')">Assessment</button>
+      <button onclick="tab('ask')">Ask Jigi</button>
+    </nav>
+    <div id="content"></div>
+  </section>
+</main>
+<script src="art.js"></script>
+<script>document.getElementById('hero').innerHTML = ART.owl;</script>
+<script src="modules/agriculture.js"></script>
+<script src="modules/fire.js"></script>
+<script src="modules/interest.js"></script>
+<script src="modules/blog.js"></script>
+<script src="modules/atm.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
